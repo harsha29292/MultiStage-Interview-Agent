@@ -7,8 +7,8 @@ only the context it is explicitly given (AGENT CONTEXT principle).
 
 from crewai import Agent
 
-# LLM model — Gemini 2.0 Flash via LiteLLM provider prefix
-LLM_MODEL = "gemini/gemini-2.0-flash"
+# LLM model — Gemini 2.5 Flash via LiteLLM provider prefix
+LLM_MODEL = "gemini/gemini-2.5-flash"
 
 
 def create_screening_agent() -> Agent:
@@ -47,8 +47,8 @@ def create_technical_agent() -> Agent:
         role="Senior Technical Interviewer",
         goal=(
             "Conduct a technical interview by asking 2-3 targeted technical "
-            "questions based on the candidate's resume and screening results. "
-            "Evaluate the candidate's answers for correctness, depth, and clarity."
+            "questions based on the candidate's resume and screening results. keep the screening results context to yourself; do not let the user know about it. "
+            "Evaluate the candidate's answers for correctness, depth, and clarity "
         ),
         backstory=(
             "You are a principal engineer with deep expertise across backend systems, "
